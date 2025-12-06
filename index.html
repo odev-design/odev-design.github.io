@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irakoze's Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .page {
+            display: none;
+            padding: 40px 30px;
+            min-height: calc(100vh - 80px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .page-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-content h2 {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .page-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-intro {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .about-intro h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .about-intro p {
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .accomplishments {
+            background: rgba(240, 147, 251, 0.1);
+            border-left: 5px solid #f093fb;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .accomplishments h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .accomplishments ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .accomplishments li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .accomplishments li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+        }
+
+        .about-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            animation: profileRotate 20s linear infinite;
+        }
+
+        @keyframes profileRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .info-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .info-card .label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .info-card .value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            word-break: break-all;
+        }
+
+        .dream-section {
+            background: linear-gradient(135deg, #f093fb 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+            text-align: center;
+            width: 100%;
+        }
+
+        .dream-section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .dream-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: white;
+        }
+
+        .interests-section {
+            margin-top: 30px;
+        }
+
+        .interests-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .interest-category {
+            margin-bottom: 30px;
+        }
+
+        .interest-category h4 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transition: 0.3s ease;
+            height: 150px;
+            background: #f0f0f0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .game-card-emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .game-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .game-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: #f093fb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .back-btn:hover {
+            background: #e070d8;
+            transform: translateY(-2px);
+        }
+
+        .game-btn {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s ease;
+            margin: 5px;
+        }
+
+        .game-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        canvas {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            background: #000;
+            max-width: 100%;
+        }
+
+        .game-score {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .video-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .video-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .video-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* CONTACT PAGE STYLES */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .small-profile-pic-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .small-profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #667eea;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            animation: profileRotate 20s linear infinite;
+        }
+
+        .contact-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .contact-icon {
+            font-size: 40px;
+        }
+
+        .contact-details h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .contact-details p {
+            color: #666;
+            font-size: 16px;
+            word-break: break-all;
+        }
+
+        .contact-form {
+            background: rgba(240, 147, 251, 0.1);
+            border: 2px solid #f093fb;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .contact-form h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 10px rgba(240, 147, 251, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <div class="logo">🚀 My Portfolio</div>
+        <div class="nav-links">
+            <a onclick="showPage('home')" class="nav-link active">Home</a>
+            <a onclick="showPage('aboutMe')" class="nav-link">About Me</a>
+            <a onclick="showPage('games')" class="nav-link">Games</a>
+            <a onclick="showPage('videos')" class="nav-link">Videos</a>
+          <a onclick="showPage('projects')" class="nav-link">Projects</a>
+            <a onclick="showPage('contact')" class="nav-link">Contact</a>
+       
+        </div>
+    </nav>
+
+   <!-- HOME PAGE -->
+<div id="home" class="page active">
+    <div class="page-header">
+        <h1>🏠 Welcome Home</h1>
+        <p>Welcome to My Portfolio Website</p>
+    </div>
+    <div class="page-content">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <img src="https://i.postimg.cc/V6CC0Kp1/olga.jpg" alt="Irakoze Olga" style="width: 250px; height: 250px; border-radius: 50%; border: 5px solid #667eea; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); object-fit: cover;">
+        </div>
+        <h2>Welcome! 👋</h2>
+        <p>Hi! I'm Irakoze Olga, a passionate student from Ntare Louisenlund School. This is my portfolio where i want to show case my dreams  and facts about me and i hope you enjoy it!</p>
+    </div>
+</div>
+
+    <!-- ABOUT ME PAGE -->
+    <div id="aboutMe" class="page">
+        <div class="page-header">
+            <h1>👤 About Me</h1>
+            <p>Get to know me better</p>
+        </div>
+        <div class="page-content">
+            <div class="about-container">
+                <!-- LEFT SIDE: TEXT CONTENT -->
+                <div class="about-text">
+                    <!-- INTRO CARD -->
+                    <div class="about-intro">
+                        <h3>👋 Hello, I'm Irakoze Olga!</h3>
+                        <p>I'm a passionate student at <strong>Ntare Louisenlund School</strong>, born on <strong>February 5, 2013</strong>.</p>
+                        <p>I live in <strong>Bugesera</strong> with my wonderful family of five – my parents, one brother, and one sister.</p>
+                    </div>
+
+                    <!-- ACCOMPLISHMENTS -->
+                    <div class="accomplishments">
+                        <h3>🏆 My Accomplishments</h3>
+                        <ul>
+                            <li>Secured a scholarship to attend Ntare Louisenlund School</li>
+                            <li>Joined the Interact Club</li>
+                            <li>Passed my Primary Leaving Examination (PLE) with flying colours</li>
+                        </ul>
+                    </div>
+
+                    <!-- INTERESTS WITH IMAGES -->
+                    <div class="interests-section">
+                        <h3>💫 My Interests</h3>
+                        
+                        <div class="interest-category">
+                            <h4>🎬 Favourite Movies</h4>
+                            <div class="image-gallery">
+                                <div class="gallery-item"><img src="https://i.postimg.cc/056jRwr2/Screenshot-2025-11-27-11-29-10-AM.png" alt="Action Movie"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/7LMsLh63/Screenshot-2025-11-27-11-34-30-AM.png" alt="Drama"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/3NgCtbvP/Screenshot-2025-11-29-2-32-42-PM.png" alt="Adventure"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/JzC5B8Sc/Screenshot-2025-11-27-11-32-10-AM.png" alt="Animation"></div>
+                            </div>
+                        </div>
+
+                        <div class="interest-category">
+                            <h4>🍽️ Favourite Foods</h4>
+                            <div class="image-gallery">
+                                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=200&h=200&fit=crop" alt="Pizza"></div>
+                                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=200&h=200&fit=crop" alt="Pasta"></div>
+                                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=200&fit=crop" alt="Rice & Beans"></div>
+                                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=200&h=200&fit=crop" alt="Chicken"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/529nQgCz/Screenshot-2025-11-28-4-37-40-PM.png" alt="Fruits"></div>
+                                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&h=200&fit=crop" alt="Desserts"></div>
+                            </div>
+                        </div>
+
+                        <div class="interest-category">
+                            <h4>🎯 Favourite Hobbies</h4>
+                            <div class="image-gallery">
+                                <div class="gallery-item"><img src="https://i.postimg.cc/mkRQfZ3S/Screenshot-2025-11-27-11-38-47-AM.png" alt="Sports"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/jjPwx0SP/Screenshot-2025-11-27-12-30-51-PM.png" alt="Reading"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/sgSDSPCC/Screenshot-2025-11-27-12-28-26-PM.png" alt="Drawing"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/k5DwFsXN/Screenshot-2025-11-27-12-35-09-PM.png" alt="Music"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/DZ9CzGhX/Screenshot-2025-11-27-12-32-51-PM.png" alt="Gaming"></div>
+                                <div class="gallery-item"><img src="https://i.postimg.cc/sfpXgR93/Screenshot-2025-11-29-2-27-37-PM.png" alt="Coding"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: PROFILE & INFO CARDS -->
+                <div class="about-sidebar">
+                    <!-- CIRCULAR PROFILE PICTURE -->
+                 <div class="profile-pic-container">
+    <img src="https://fcsqbqyomghwjhlnmvgn.supabase.co/storage/v1/object/public/attachments/7ed62827-2068-4466-ae70-386da9c03a9e.jpg" alt="Irakoze Olga" class="profile-pic">
+</div>
+<!-- AUDIO PLAYER 1 -->
+<div class="music-player">
+    <h3 style="color: #667eea; margin-bottom: 15px;">🎵 My Favorite Song 1</h3>
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/HnqXOtQRCdk" 
+            title="YouTube video player" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+    </iframe>
+</div>
+
+<!-- AUDIO PLAYER 2 -->
+<div class="music-player">
+    <h3 style="color: #667eea; margin-bottom: 15px;">🎵 My Favorite Song 2</h3>
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/xwS0sL0i9k8" 
+            title="YouTube video player" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+    </iframe>
+</div>
+
+
+                    <div class="info-card">
+                        <div class="label">📅 Date of Birth</div>
+                        <div class="value">February 5, 2013</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="label">📍 Location</div>
+                        <div class="value">Bugesera</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="label">🏫 School</div>
+                        <div class="value">Ntare Louisenlund</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="label">📧 Email</div>
+                        <div class="value">irakoze.olga31@ntare-louisenlund.org</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="label">👨‍👩‍👧‍👦 Family</div>
+                        <div class="value">5 Members</div>
+                    </div>
+
+                    <div class="dream-section">
+                        <h3>🌟 My Dream</h3>
+                        <p>I aspire to become a <strong>Software Engineer</strong> and create programs that help people overcome challenges and make the world a better place!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- GAMES PAGE -->
+<div id="games" class="page">
+    <div class="page-header">
+        <h1>🎮 Games</h1>
+        <p>Play interactive games</p>
+    </div>
+    <div class="page-content">
+        <h2>My Games</h2>
+        <div class="games-grid">
+            <div class="game-card" onclick="showPage('game1')">
+                <div class="game-card-emoji">🏍️</div>
+                <h3>🏍️ Moto -x3m-4</h3>
+                <p>Enjoy bike riding</p>
+            </div>
+            <div class="game-card" onclick="showPage('game2')">
+                <div class="game-card-emoji">👨‍🍳</div>
+                <h3>Mom's Diary Cooking</h3>
+                <p>Cook delicious dishes</p>
+            </div>
+            <div class="game-card" onclick="showPage('game3')">
+                <div class="game-card-emoji">😱</div>
+                <h3>Evil Neighbor 2</h3>
+                <p>Escape the evil neighbor</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- GAME 1: 2048 -->
+<div id="game1" class="page">
+    <div class="page-header">
+        <h1>🔢 2048</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('games')">← Back to Games</button>
+        <div class="game-container" style="text-align: center;">
+            <iframe 
+                src="https://www.crazygames.com/game/2048" 
+                width="600" 
+                height="600" 
+                frameborder="0" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px auto; display: block;">
+            </iframe>
+            <p style="color: #666; margin-top: 20px;">🔢 Combine tiles to reach 2048! Use Arrow Keys to move!</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- GAME 2: MOM'S DIARY COOKING -->
+<div id="game2" class="page">
+    <div class="page-header">
+        <h1>👨‍🍳 Mom's Diary Cooking</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('games')">← Back to Games</button>
+        <div class="game-container" style="text-align: center;">
+            <iframe 
+                src="https://www.crazygames.com/embed/mom-s-diary-cooking-games" 
+                width="600" 
+                height="600" 
+                frameborder="0" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px auto; display: block;">
+            </iframe>
+            <p style="color: #666; margin-top: 20px;">👨‍🍳 Cook delicious dishes! Click to cook and serve customers fast!</p>
+        </div>
+    </div>
+</div>
+
+<!-- GAME 3: EVIL NEIGHBOR 2 -->
+<div id="game3" class="page">
+    <div class="page-header">
+        <h1>😱 Evil Neighbor 2</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('games')">← Back to Games</button>
+        <div class="game-container" style="text-align: center;">
+            <iframe 
+                src="https://www.crazygames.com/embed/evil-neighbor-2" 
+                width="600" 
+                height="600" 
+                frameborder="0" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px auto; display: block;">
+            </iframe>
+            <p style="color: #666; margin-top: 20px;">😱 Escape the evil neighbor! Use WASD to move, E to interact, M to pause!</p>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- VIDEOS PAGE -->
+<div id="videos" class="page">
+    <div class="page-header">
+        <h1>🎥 Videos</h1>
+        <p>Watch my latest videos</p>
+    </div>
+    <div class="page-content">
+        <h2>My Videos</h2>
+        <div class="videos-grid">
+            <div class="video-card" onclick="showPage('video1')">
+                <div class="video-card-emoji">🎬</div>
+                <h3>Video 1</h3>
+                <p>Click to watch</p>
+            </div>
+            <div class="video-card" onclick="showPage('video2')">
+                <div class="video-card-emoji">🎬</div>
+                <h3>Video 2</h3>
+                <p>Click to watch</p>
+            </div>
+            <div class="video-card" onclick="showPage('video3')">
+                <div class="video-card-emoji">🎬</div>
+                <h3>Video 3</h3>
+                <p>Click to watch</p>
+            </div>
+            <div class="video-card" onclick="showPage('video4')">
+                <div class="video-card-emoji">🎬</div>
+                <h3>Video 4</h3>
+                <p>Click to watch</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEO 1 -->
+<div id="video1" class="page">
+    <div class="page-header">
+        <h1>Video 1</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('videos')">← Back to Videos</button>
+        <div class="video-container">
+            <iframe 
+                width="100%" 
+                height="500" 
+                src="https://www.youtube.com/embed/0PIQyruNApw" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px 0;">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEO 2 -->
+<div id="video2" class="page">
+    <div class="page-header">
+        <h1>Video 2</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('videos')">← Back to Videos</button>
+        <div class="video-container">
+            <iframe 
+                width="100%" 
+                height="500" 
+                src="https://www.youtube.com/embed/VeAK7Bv4F1o?start=77" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px 0;">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEO 3 -->
+<div id="video3" class="page">
+    <div class="page-header">
+        <h1>Video 3</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('videos')">← Back to Videos</button>
+        <div class="video-container">
+            <iframe 
+                width="100%" 
+                height="500" 
+                src="https://www.youtube.com/embed/4sWXH7b30Cc" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px 0;">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEO 4 -->
+<div id="video4" class="page">
+    <div class="page-header">
+        <h1>Video 4</h1>
+    </div>
+    <div class="page-content">
+        <button class="back-btn" onclick="showPage('videos')">← Back to Videos</button>
+        <div class="video-container">
+            <iframe 
+                width="100%" 
+                height="500" 
+                src="https://www.youtube.com/embed/a90Sbo7v89o" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                style="border-radius: 10px; margin: 20px 0;">
+            </iframe>
+        </div>
+    </div>
+</div>
+  <!-- PROJECTS PAGE - COMING SOON -->
+<div id="projects" class="page">
+    <div class="page-header">
+        <h1>🚀 My Projects</h1>
+        <p>Showcase of my STEM work</p>
+    </div>
+    <div class="page-content">
+        <div style="text-align: center; padding: 60px 20px;">
+            <h2 style="color: #667eea; font-size: 36px; margin-bottom: 20px;">🛠️ I'm on my way to create my portfolio website...</h2>
+            <p style="font-size: 18px; color: #666; margin-bottom: 40px; line-height: 1.8;">
+                I'm currently working on showcasing my amazing STEM projects. This section will feature all the incredible work I've done, including detailed descriptions, images, and what I learned from each project.
+            </p>
+            <button class="game-btn" style="padding: 15px 40px; font-size: 18px; cursor: not-allowed; opacity: 0.7;">
+                ⏳ Coming Soon
+            </button>
+            <p style="color: #999; margin-top: 30px; font-size: 14px;">
+                Check back soon for my project portfolio!
+            </p>
+        </div>
+    </div>
+</div>
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="page-header">
+            <h1>📧 Contact</h1>
+            <p>Get in touch with me</p>
+        </div>
+        <div class="page-content">
+            <div class="contact-container">
+                <!-- LEFT SIDE: CONTACT INFO WITH PROFILE PIC -->
+                <div class="contact-info">
+                    <!-- SMALL CIRCULAR PROFILE PICTURE -->
+                    <div class="small-profile-pic-container">
+                        <img src="https://fcsqbqyomghwjhlnmvgn.supabase.co/storage/v1/object/public/attachments/7ed62827-2068-4466-ae70-386da9c03a9e.jpg" alt="Irakoze Olga" class="small-profile-pic">
+                    </div>
+
+                    <h2 style="color: #667eea; text-align: center; margin-bottom: 20px;">Contact Information</h2>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>irakoze.olga31@ntare-louisenlund.org</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">🏫</div>
+                        <div class="contact-details">
+                            <h3>School</h3>
+                            <p>Ntare Louisenlund School</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>Bugesera, Rwanda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CONTACT FORM -->
+                <div class="contact-form">
+                    <h3>💬 Send me a Message</h3>
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button class="game-btn" style="width: 100%;">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PAGE NAVIGATION
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            const activeLink = document.querySelector(`a[onclick="showPage('${pageId}')"]`);
+            if (activeLink) activeLink.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        
+    </script>
+
+</body>
+</html>
